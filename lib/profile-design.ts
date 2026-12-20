@@ -1,0 +1,59 @@
+// ========================================
+// プロフィールのデザイン設定
+// ========================================
+export type ProfileDesign = {
+  // ページ全体
+  pageBackgroundColor: string;
+  pageBackgroundImage: string;
+  // 名前
+  nameColor: string;
+  nameFontSize: number;
+  // 説明文
+  descriptionColor: string;
+  descriptionFontSize: number;
+  // プロフィール欄
+  profileBackgroundColor: string;
+  profileOpacity: number;
+  // SNSリンク欄
+  linksBackgroundColor: string;
+  linksOpacity: number;
+  // SNSリンク文字
+  linkTextColor: string;
+  linkFontSize: number;
+  // 立ち絵欄
+  standingBackgroundColor: string;
+  standingOpacity: number;
+  // SD欄
+  sdBackgroundColor: string;
+  sdOpacity: number;
+  // パネル共通
+  borderRadius: number;
+  // 共有ボタン
+  shareButtonColor: string;
+  shareButtonTextColor: string;
+};
+// ========================================
+// 初期デザイン
+// ========================================
+export const defaultProfileDesign: ProfileDesign = {
+  pageBackgroundColor: "#ede9fe",
+  pageBackgroundImage: "",
+  nameColor: "#1f2937",
+  nameFontSize: 30,
+  descriptionColor: "#374151",
+  descriptionFontSize: 16,
+  profileBackgroundColor: "#ffffff",
+  profileOpacity: 90,
+  linksBackgroundColor: "#ffffff",
+  linksOpacity: 90,
+  linkTextColor: "#1f2937",
+  linkFontSize: 16,
+  standingBackgroundColor: "#ffffff",
+  standingOpacity: 90,
+  sdBackgroundColor: "#ffffff",
+  sdOpacity: 90,
+  borderRadius: 16,
+  shareButtonColor: "#9333ea",
+  shareButtonTextColor: "#ffffff",
+};
+
