@@ -31,16 +31,27 @@ function secureCompare(
 // IPアドレス取得
 // ========================================
 function getClientIp(request: NextRequest): string {
+  // Vercelが設定するIPヘッダーを使用
   const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-	return forwarded.split(",")[0].trim();
+
+  if (process.env.VERCEL === "1" && forwarded) {
+    return forwarded.trim();
   }
-  return "unknown";
+
+  // ローカル開発環境では共通の識別子を使用
+  return "local-development";
 }
+
+ 
+
+// ========================================
+// ログイン処理
+// ========================================
+export async function POST(request: NextRequest) {
+  try {
     // ========================================
     // Originチェック
     // ========================================
-
     const origin = request.headers.get("origin");
 
     if (origin !== request.nextUrl.origin) {
@@ -52,12 +63,8 @@ function getClientIp(request: NextRequest): string {
       );
     }
 
-// ========================================
-// ログイン処理
-// ========================================
-export async function POST(request: NextRequest) {
-  try {
-	const expectedPath = process.env.ADMIN_SECRET_PATH;
+    const expectedPath = process.env.ADMIN_SECRET_PATH;
+
 	const passwordHash = process.env.ADMIN_PASSWORD_HASH;
 	const sessionSecret = process.env.ADMIN_SESSION_SECRET;
 	if (!expectedPath || !passwordHash || !sessionSecret) {
